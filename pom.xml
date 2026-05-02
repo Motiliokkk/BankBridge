@@ -1,0 +1,68 @@
+<project>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.bankbridge</groupId>
+    <artifactId>BankBridge</artifactId>
+    <version>1.8</version>
+
+    <properties>
+        <!-- Используйте Java 17, так как ваш сервер на его основе -->
+        <java.version>17</java.version>
+    </properties>
+
+    <repositories>
+        <!-- 1. Репозиторий для Spigot API. Он уже у вас был, и это правильно. -->
+        <repository>
+            <id>spigot-repo</id>
+            <url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
+        </repository>
+        <!-- 2. Репозиторий для VaultAPI. Тоже всё верно. -->
+        <repository>
+            <id>vault-repo</id>
+            <url>https://jitpack.io</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <!-- Spigot API -->
+        <dependency>
+            <groupId>org.spigotmc</groupId>
+            <artifactId>spigot-api</artifactId>
+            <version>1.20.4-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- VaultAPI -->
+        <dependency>
+            <groupId>com.github.MilkBowl</groupId>
+            <artifactId>VaultAPI</artifactId>
+            <version>1.7</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!--
+            3. ПРАВИЛЬНАЯ зависимость для ProtocolLib.
+            - groupId обновлён до net.dmulloy2 (вместо com.comphenix.protocol).
+            - Репозиторий maven-central не нужно указывать, он подключен по умолчанию.
+        -->
+        <dependency>
+            <groupId>net.dmulloy2</groupId>
+            <artifactId>ProtocolLib</artifactId>
+            <version>5.4.0</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

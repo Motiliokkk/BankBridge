@@ -1,0 +1,12 @@
+name: BankBridge
+version: 1.0
+main: com.bankbridge.BankBridge
+api-version: 1.13
+depend: [Vault, ProtocolLib]
+commands:
+  towallet:
+    description: Withdraw money from bank to wallet
+    usage: /towallet <amount>
+  tobank:
+    description: Deposit money from wallet to bank
+    usage: /tobank <amount>
